@@ -1,0 +1,16 @@
+server:
+  port: ${HTTP_PORT:3000}
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BROKERS:kafka:9092}
+    consumer:
+      group-id: search-consumer-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+cdc:
+  topic: ${CDC_TOPIC:cdc.public.products}
+  es-node: ${ES_NODE:http://elasticsearch:9200}
+  es-index: ${ES_INDEX:products}

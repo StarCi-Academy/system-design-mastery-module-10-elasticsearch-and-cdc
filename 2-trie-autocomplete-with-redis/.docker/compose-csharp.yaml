@@ -1,0 +1,25 @@
+# Docker Compose for the Trie autocomplete lesson — C#/ASP.NET Core track.
+# The autocomplete-service build context points at ../2-csharp.
+# Host port 3002 is used to allow parallel E2E runs across language tracks.
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  autocomplete-service:
+    build:
+      context: ../2-csharp
+      dockerfile: Dockerfile
+    environment:
+      APP_PORT: "3000"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    ports:
+      - "3002:3000"
+    depends_on:
+      redis:
+        condition: service_healthy

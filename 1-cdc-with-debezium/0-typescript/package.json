@@ -1,0 +1,18 @@
+{
+  "name": "cdc-search-consumer",
+  "version": "1.0.0",
+  "description": "CDC search-consumer: Kafka (Debezium events) -> Elasticsearch indexer",
+  "main": "dist/main.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@elastic/elasticsearch": "8.13.0",
+    "kafkajs": "2.2.4"
+  },
+  "devDependencies": {
+    "@types/node": "20.11.30",
+    "typescript": "5.4.3"
+  }
+}

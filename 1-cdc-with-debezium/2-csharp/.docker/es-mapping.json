@@ -1,0 +1,12 @@
+{
+  "mappings": {
+    "properties": {
+      "id": { "type": "integer" },
+      "name": { "type": "text" },
+      "description": { "type": "text" },
+      "price": { "type": "double" },
+      "category": { "type": "keyword" },
+      "stock": { "type": "integer" }
+    }
+  }
+}

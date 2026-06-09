@@ -1,0 +1,24 @@
+# E2E compose for Java/Spring Boot track — uses host port 3101 to avoid collision.
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+
+  autocomplete-service:
+    build:
+      context: ../1-java
+      dockerfile: Dockerfile
+    environment:
+      APP_PORT: "3000"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    ports:
+      - "3201:3000"
+    depends_on:
+      redis:
+        condition: service_healthy

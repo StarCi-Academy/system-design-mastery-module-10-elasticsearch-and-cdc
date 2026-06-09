@@ -1,0 +1,29 @@
+# Docker Compose for the Trie autocomplete lesson.
+# All four language implementations (0-typescript / 1-java / 2-csharp / 3-go)
+# share the SAME API contract; this file builds the TypeScript service by
+# default. To run a different language, use the language-specific file:
+#   docker compose -f compose-java.yaml   up -d --build
+#   docker compose -f compose-csharp.yaml up -d --build
+#   docker compose -f compose-go.yaml     up -d --build
+services:
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  autocomplete-service:
+    build:
+      context: ../0-typescript
+      dockerfile: Dockerfile
+    environment:
+      APP_PORT: "3000"
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+    ports:
+      - "3000:3000"
+    depends_on:
+      redis:
+        condition: service_healthy
